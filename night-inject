@@ -1,0 +1,191 @@
+_G.ThemeID = _G.ThemeID or "126716520282311"
+local theme = {primary = Color3.fromRGB(0, 191, 255), accent = Color3.fromRGB(30, 144, 255), dark = Color3.fromRGB(0, 150, 200), light = Color3.fromRGB(135, 206, 250)}
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "NightLoader"
+gui.ResetOnSpawn = false
+gui.DisplayOrder = 999999999
+gui.Parent = game:GetService("CoreGui")
+
+local blur = Instance.new("Frame")
+blur.Size = UDim2.new(1, 0, 1, 0)
+blur.BackgroundColor3 = Color3.fromRGB(10, 10, 20)
+blur.BackgroundTransparency = 0.3
+blur.BorderSizePixel = 0
+blur.Parent = gui
+
+local main = Instance.new("Frame")
+main.Size = UDim2.new(0, 1000, 0, 600)
+main.Position = UDim2.new(0.5, -500, 0.5, -300)
+main.BackgroundColor3 = Color3.fromRGB(20, 25, 35)
+main.BorderSizePixel = 0
+main.Parent = gui
+Instance.new("UICorner", main).CornerRadius = UDim.new(0, 35)
+
+local mainGrad = Instance.new("UIGradient")
+mainGrad.Color = ColorSequence.new{ColorSequenceKeypoint.new(0, Color3.fromRGB(25, 30, 45)), ColorSequenceKeypoint.new(1, Color3.fromRGB(15, 20, 30))}
+mainGrad.Rotation = 135
+mainGrad.Parent = main
+
+local glow = Instance.new("UIStroke")
+glow.Color = theme.primary
+glow.Thickness = 4
+glow.Transparency = 0.3
+glow.Parent = main
+
+task.spawn(function()
+	while glow.Parent do
+		game:GetService("TweenService"):Create(glow, TweenInfo.new(2, Enum.EasingStyle.Sine), {Transparency = 0, Thickness = 6}):Play()
+		task.wait(2)
+		game:GetService("TweenService"):Create(glow, TweenInfo.new(2, Enum.EasingStyle.Sine), {Transparency = 0.5, Thickness = 4}):Play()
+		task.wait(2)
+	end
+end)
+
+for i = 1, 40 do
+	local particle = Instance.new("Frame")
+	particle.Size = UDim2.new(0, math.random(2, 4), 0, math.random(2, 4))
+	particle.Position = UDim2.new(math.random(0, 100) / 100, 0, math.random(0, 100) / 100, 0)
+	particle.BackgroundColor3 = theme.light
+	particle.BackgroundTransparency = math.random(30, 70) / 100
+	particle.BorderSizePixel = 0
+	particle.Parent = main
+	Instance.new("UICorner", particle).CornerRadius = UDim.new(1, 0)
+	task.spawn(function()
+		while particle.Parent do
+			local newPos = UDim2.new(math.random(0, 100) / 100, 0, math.random(0, 100) / 100, 0)
+			game:GetService("TweenService"):Create(particle, TweenInfo.new(math.random(3, 6), Enum.EasingStyle.Sine), {Position = newPos}):Play()
+			task.wait(math.random(3, 6))
+		end
+	end)
+end
+
+local topBar = Instance.new("Frame")
+topBar.Size = UDim2.new(1, 0, 0, 5)
+topBar.BackgroundColor3 = theme.primary
+topBar.BorderSizePixel = 0
+topBar.Parent = main
+Instance.new("UICorner", topBar).CornerRadius = UDim.new(0, 35)
+
+local topGrad = Instance.new("UIGradient")
+topGrad.Color = ColorSequence.new{ColorSequenceKeypoint.new(0, theme.primary), ColorSequenceKeypoint.new(0.5, theme.light), ColorSequenceKeypoint.new(1, theme.primary)}
+topGrad.Parent = topBar
+
+local logo = Instance.new("TextLabel")
+logo.Size = UDim2.new(1, 0, 0, 120)
+logo.Position = UDim2.new(0, 0, 0, 60)
+logo.BackgroundTransparency = 1
+logo.Text = "⚡ NIGHT LOADER"
+logo.Font = Enum.Font.GothamBold
+logo.TextSize = 68
+logo.TextColor3 = Color3.fromRGB(255, 255, 255)
+logo.Parent = main
+
+local logoGlow = Instance.new("UIStroke")
+logoGlow.Color = theme.primary
+logoGlow.Thickness = 3
+logoGlow.Transparency = 0.4
+logoGlow.Parent = logo
+
+local subtitle = Instance.new("TextLabel")
+subtitle.Size = UDim2.new(1, 0, 0, 50)
+subtitle.Position = UDim2.new(0, 0, 0, 180)
+subtitle.BackgroundTransparency = 1
+subtitle.Text = "Premium Edition • Version 2.0"
+subtitle.Font = Enum.Font.Gotham
+subtitle.TextSize = 24
+subtitle.TextColor3 = theme.light
+subtitle.Parent = main
+
+local divider = Instance.new("Frame")
+divider.Size = UDim2.new(0.8, 0, 0, 2)
+divider.Position = UDim2.new(0.1, 0, 0, 260)
+divider.BackgroundColor3 = theme.primary
+divider.BackgroundTransparency = 0.5
+divider.BorderSizePixel = 0
+divider.Parent = main
+
+local status = Instance.new("TextLabel")
+status.Size = UDim2.new(1, 0, 0, 50)
+status.Position = UDim2.new(0, 0, 0, 300)
+status.BackgroundTransparency = 1
+status.Text = "🟢 SISTEMA ONLINE • PRONTO PARA EXECUTAR"
+status.Font = Enum.Font.GothamBold
+status.TextSize = 20
+status.TextColor3 = Color3.fromRGB(0, 255, 150)
+status.Parent = main
+
+local btn = Instance.new("TextButton")
+btn.Size = UDim2.new(0, 600, 0, 100)
+btn.Position = UDim2.new(0.5, -300, 0, 420)
+btn.BackgroundColor3 = theme.primary
+btn.Text = ""
+btn.Font = Enum.Font.GothamBold
+btn.TextSize = 36
+btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+btn.Parent = main
+Instance.new("UICorner", btn).CornerRadius = UDim.new(0, 25)
+
+local btnGrad = Instance.new("UIGradient")
+btnGrad.Color = ColorSequence.new{ColorSequenceKeypoint.new(0, theme.primary), ColorSequenceKeypoint.new(0.5, theme.accent), ColorSequenceKeypoint.new(1, theme.dark)}
+btnGrad.Rotation = 45
+btnGrad.Parent = btn
+
+local btnGlow = Instance.new("UIStroke")
+btnGlow.Color = theme.light
+btnGlow.Thickness = 5
+btnGlow.Transparency = 0.3
+btnGlow.Parent = btn
+
+local btnText = Instance.new("TextLabel")
+btnText.Size = UDim2.new(1, 0, 1, 0)
+btnText.BackgroundTransparency = 1
+btnText.Text = "🚀 EXECUTAR SCRIPT"
+btnText.Font = Enum.Font.GothamBold
+btnText.TextSize = 36
+btnText.TextColor3 = Color3.fromRGB(255, 255, 255)
+btnText.Parent = btn
+
+local btnShine = Instance.new("Frame")
+btnShine.Size = UDim2.new(0, 100, 1, 0)
+btnShine.Position = UDim2.new(-0.2, 0, 0, 0)
+btnShine.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+btnShine.BackgroundTransparency = 0.7
+btnShine.BorderSizePixel = 0
+btnShine.Rotation = 20
+btnShine.Parent = btn
+
+task.spawn(function()
+	while btnShine.Parent do
+		game:GetService("TweenService"):Create(btnShine, TweenInfo.new(3, Enum.EasingStyle.Linear), {Position = UDim2.new(1.2, 0, 0, 0)}):Play()
+		task.wait(3)
+		btnShine.Position = UDim2.new(-0.2, 0, 0, 0)
+		task.wait(2)
+	end
+end)
+
+btn.MouseEnter:Connect(function()
+	game:GetService("TweenService"):Create(btn, TweenInfo.new(0.3, Enum.EasingStyle.Back), {Size = UDim2.new(0, 620, 0, 105)}):Play()
+	game:GetService("TweenService"):Create(btnGlow, TweenInfo.new(0.3), {Transparency = 0, Thickness = 8}):Play()
+	game:GetService("TweenService"):Create(btnText, TweenInfo.new(0.3), {TextSize = 38}):Play()
+end)
+
+btn.MouseLeave:Connect(function()
+	game:GetService("TweenService"):Create(btn, TweenInfo.new(0.3, Enum.EasingStyle.Back), {Size = UDim2.new(0, 600, 0, 100)}):Play()
+	game:GetService("TweenService"):Create(btnGlow, TweenInfo.new(0.3), {Transparency = 0.3, Thickness = 5}):Play()
+	game:GetService("TweenService"):Create(btnText, TweenInfo.new(0.3), {TextSize = 36}):Play()
+end)
+
+btn.MouseButton1Click:Connect(function()
+	btnText.Text = "⏳ EXECUTANDO..."
+	status.Text = "🔄 CARREGANDO SCRIPT..."
+	status.TextColor3 = Color3.fromRGB(255, 200, 0)
+	task.wait(1.5)
+	game:GetService("TweenService"):Create(main, TweenInfo.new(0.6), {BackgroundTransparency = 1}):Play()
+	game:GetService("TweenService"):Create(blur, TweenInfo.new(0.6), {BackgroundTransparency = 1}):Play()
+	task.wait(0.6)
+	gui:Destroy()
+	loadstring(game:HttpGet("https://raw.githubusercontent.com/rodrisoares03/rodri_hack/refs/heads/main/rodri_hack"))()
+end)
+
+print("✅ Night Loader Premium Activated!")
